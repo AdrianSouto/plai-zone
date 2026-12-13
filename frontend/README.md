@@ -1,54 +1,41 @@
-# React + TypeScript + Vite
+# Hex Arena · frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SPA en React 19 + TypeScript + Vite para el ranking, los bots, los retos y el
+visor de partidas con tablero hexagonal.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+El backend debe estar escuchando en `http://127.0.0.1:8000`
+(ver [`../backend/ReadMe.md`](../backend/ReadMe.md)).
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+pnpm install
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Abre <http://127.0.0.1:5173>. Vite redirige `/bots`, `/matches`,
+`/leaderboard`, `/play` y `/health` al backend (ver `vite.config.ts`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Build
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+```bash
+pnpm lint
+pnpm build
 ```
+
+El resultado queda en `dist/`. Si el frontend se sirve desde otro origen, define
+`VITE_API_URL` al compilar:
+
+```bash
+VITE_API_URL=https://api.example.com pnpm build
+```
+
+## Estructura
+
+- `src/App.tsx`: shell, navegación por hash y carga de bots.
+- `src/api.ts` / `src/types.ts`: cliente de la API y tipos compartidos.
+- `src/components/LeaderboardPage.tsx`: ranking Elo.
+- `src/components/BotsPage.tsx`: subida, token de gestión, versiones y borrado.
+- `src/components/ChallengePage.tsx`: creación de retos e historial.
+- `src/components/MatchPage.tsx`: estado en vivo y replay de las dos partidas.
+- `src/components/HexBoard.tsx`: tablero hexagonal en SVG.
