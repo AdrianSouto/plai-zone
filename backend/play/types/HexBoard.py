@@ -10,10 +10,7 @@ class HexBoard:
 
     def clone(self) -> 'HexBoard':
         """Devuelve una copia del tablero."""
-        new_board = HexBoard(self.size)
-        new_board.board = [row[:] for row in self.board]
-
-        return new_board
+        return HexBoard([row[:] for row in self.board])
 
     def place_piece(self, row: int, col: int, player_id: int) -> bool:
         if self.board[row][col] == 0:
@@ -58,6 +55,8 @@ class HexBoard:
                     self.bfs_same_player((0, i), player_id, on_visit)
                     if up and down:
                         return True
+
+        return False
 
 
     def is_valid(self, pos: (int, int)) -> bool:
