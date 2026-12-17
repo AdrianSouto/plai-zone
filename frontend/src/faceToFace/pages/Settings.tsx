@@ -10,7 +10,7 @@ export default function Settings({ currentSize, onSave, onCancel }: SettingsProp
   const [size, setSize] = useState(currentSize);
 
   return (
-    <div className="h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
+    <div className="flex-1 min-h-0 overflow-y-auto flex items-center justify-center p-4">
       <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 w-full max-w-md">
         <h2 className="text-2xl font-bold text-white mb-4">Ajustes</h2>
 

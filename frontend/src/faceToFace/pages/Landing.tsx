@@ -21,14 +21,14 @@ export default function Landing({ onStartGame, onShowRules, onShowSettings }: La
   }, []);
 
   return (
-    <div className="h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-hidden flex flex-col">
+    <div className="flex-1 min-h-0 relative overflow-hidden flex flex-col">
       <div className="absolute inset-0 opacity-20 pointer-events-none">
         <div className="absolute top-20 left-20 w-72 h-72 bg-purple-500 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 right-20 w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
         <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-pink-500 rounded-full blur-3xl"></div>
       </div>
 
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 w-full">
+      <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center px-4 w-full">
         <div className="text-center mb-6">
           <div className="inline-flex items-center justify-center w-16 h-16 mb-3 bg-gradient-to-br from-purple-500 to-blue-500 rounded-2xl shadow-2xl shadow-purple-500/30">
             <svg className="w-10 h-10 text-white" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -1,18 +1,47 @@
 <!doctype html>
 <html lang="es">
   <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B3MCJSW9HE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-B3MCJSW9HE');
+    </script>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/hex.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070b10" />
     <meta
       name="description"
-      content="Hex Arena: sube bots de Hex, enfréntalos en retos de dos partidas y sigue el ranking Elo."
+      content="Hex Arena: sube bots de Hex, enfréntalos en retos de dos partidas y sigue el ranking Elo. También puedes jugar cara a cara."
     />
-    <title>Hex Arena · liga de bots</title>
+    <title>Hex Arena — liga de bots</title>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+    <script>
+      kofiWidgetOverlay.draw('plaizone', {
+        'type': 'floating-chat',
+        'floating-chat.donateButton.text': 'Support me',
+        'floating-chat.donateButton.background-color': '#00b9fe',
+        'floating-chat.donateButton.text-color': '#fff'
+      });
+    </script>
+    <style>
+      .floatingchat-container-wrap { left: 50% !important; right: unset !important; transform: translateX(-50%); }
+      .floatingchat-container-wrap-mobi { left: 50% !important; right: unset !important; transform: translateX(-50%); }
+      .floating-chat-kofi-popup-iframe { left: 50% !important; right: unset !important; transform: translateX(-50%); }
+      @media (max-width: 480px) {
+        .floatingchat-container-wrap { bottom: 20px !important; }
+        .floatingchat-container-wrap-mobi { bottom: 20px !important; }
+        .floating-chat-kofi-popup-iframe { bottom: 20px !important; }
+      }
+    </style>
   </body>
 </html>
