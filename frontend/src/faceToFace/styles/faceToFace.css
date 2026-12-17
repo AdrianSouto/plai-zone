@@ -1,0 +1,88 @@
+/*
+ * Reset estilo Tailwind acotado al modo cara a cara. Vive en @layer base para
+ * que las utilidades de Tailwind (en la capa utilities) sigan prevaleciendo.
+ */
+@layer base {
+  .face-to-face,
+  .face-to-face *,
+  .face-to-face *::before,
+  .face-to-face *::after,
+  .face-to-face *::backdrop,
+  .face-to-face *::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  .face-to-face {
+    height: 100vh;
+    height: 100dvh;
+    /* Franja inferior reservada para que el botón flotante de Ko-fi no tape contenido. */
+    padding-bottom: 88px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family:
+      ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .face-to-face h1,
+  .face-to-face h2,
+  .face-to-face h3 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  .face-to-face a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  .face-to-face button,
+  .face-to-face input,
+  .face-to-face select,
+  .face-to-face textarea {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background-color: transparent;
+    border-radius: 0;
+    opacity: 1;
+  }
+
+  .face-to-face button,
+  .face-to-face input:where([type="button"], [type="reset"], [type="submit"]) {
+    appearance: button;
+    -webkit-appearance: button;
+  }
+
+  .face-to-face svg,
+  .face-to-face img,
+  .face-to-face video,
+  .face-to-face canvas {
+    display: block;
+    vertical-align: middle;
+  }
+
+  .face-to-face img,
+  .face-to-face video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.face-to-face-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}

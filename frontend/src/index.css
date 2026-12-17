@@ -1,68 +1,140 @@
+/*
+ * Tailwind se carga sin su hoja de reset (preflight) para no alterar el
+ * aspecto de la arena. El reset que necesita el juego cara a cara está
+ * acotado a su propio contenedor en src/faceToFace/styles/faceToFace.css.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  --bg: #070b10;
+  --bg-soft: #0a1119;
+  --panel: #0e1620;
+  --panel-2: #0a1118;
+  --line: #1c2a38;
+  --line-strong: #2b3f53;
+  --text: #e8eef5;
+  --muted: #8ba0b5;
+  --muted-strong: #a9bccd;
+  --accent: #6ee7b7;
+  --accent-2: #34d399;
+  --p1: #38bdf8;
+  --p2: #fb923c;
+  --danger: #f87171;
+  --amber: #fbbf24;
+  --radius: 16px;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono",
+    monospace;
+}
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+/* Base mínima compartida por ambos modos (sin fuentes ni colores). */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
 
+/* ------------------------------------------------------------------ */
+/* Arena: todo lo global queda acotado a su contenedor .arena-app      */
+/* ------------------------------------------------------------------ */
+
+.arena-app {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 320px;
+  /* Franja inferior reservada para que el botón flotante de Ko-fi no tape contenido. */
+  padding-bottom: 88px;
+  overflow: hidden;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(56, 189, 248, 0.1), transparent 60%),
+    radial-gradient(900px 500px at 90% 0%, rgba(110, 231, 183, 0.08), transparent 55%),
+    radial-gradient(800px 500px at 50% 120%, rgba(251, 146, 60, 0.06), transparent 60%),
+    var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+.arena-app,
+.arena-app *,
+.arena-app *::before,
+.arena-app *::after {
+  box-sizing: border-box;
 }
 
-body {
+.arena-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.arena-app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at top, black, transparent 78%);
+}
+
+.arena-app a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.arena-app h1,
+.arena-app h2,
+.arena-app h3,
+.arena-app p {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.arena-app h1,
+.arena-app h2,
+.arena-app h3 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+.arena-app button,
+.arena-app input,
+.arena-app select,
+.arena-app textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.arena-app button {
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.arena-app code,
+.arena-app .mono {
+  font-family: var(--mono);
+}
+
+.arena-app ::selection {
+  color: #04120c;
+  background: var(--accent);
+}
+
+.arena-app :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }

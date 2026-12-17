@@ -15,7 +15,7 @@ router = APIRouter()
 
 
 @router.post("/play/")
-async def get_play(item: Item):
+def get_play(item: Item):
     board = HexBoard(item.matrix)
     ai = PlayerAdrIAn(item.ai_player)
     play = ai.play(board)

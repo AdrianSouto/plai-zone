@@ -2,6 +2,93 @@ from collections import deque
 from typing import Tuple, List
 
 
+class DisjointSet:
+    """Conjunto disjunto para detectar conexiones ganadoras.
+
+    Cada casilla arranca como su propia componente y guarda los bordes del
+    tablero que toca. Al unir dos casillas del mismo jugador se acumulan sus
+    bordes; hay victoria cuando la componente toca los dos bordes objetivo:
+    jugador 1 izquierda-derecha y jugador 2 arriba-abajo.
+    """
+
+    ADJACENTS = ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, 1), (1, -1))
+
+    def __init__(self, size: int) -> None:
+        self.size = size
+        self.parent = [
+            [row * size + col for col in range(size)] for row in range(size)
+        ]
+        self.rank = [[1 for _ in range(size)] for _ in range(size)]
+        self.directions = [
+            [self._border_directions(row, col) for col in range(size)]
+            for row in range(size)
+        ]
+
+    def _border_directions(self, row: int, col: int) -> set[str]:
+        directions: set[str] = set()
+        if row == 0:
+            directions.add("up")
+        if row == self.size - 1:
+            directions.add("down")
+        if col == 0:
+            directions.add("left")
+        if col == self.size - 1:
+            directions.add("right")
+        return directions
+
+    def _coords(self, root_id: int) -> tuple[int, int]:
+        return divmod(root_id, self.size)
+
+    def find(self, row: int, col: int) -> int:
+        root = self.parent[row][col]
+        parent_row, parent_col = self._coords(root)
+        if root != self.parent[parent_row][parent_col]:
+            root = self.find(parent_row, parent_col)
+            self.parent[row][col] = root
+        return root
+
+    def union(self, row1: int, col1: int, row2: int, col2: int) -> None:
+        root1 = self.find(row1, col1)
+        root2 = self.find(row2, col2)
+        if root1 == root2:
+            return
+
+        root1_row, root1_col = self._coords(root1)
+        root2_row, root2_col = self._coords(root2)
+
+        if self.rank[root1_row][root1_col] > self.rank[root2_row][root2_col]:
+            self.parent[root2_row][root2_col] = root1
+            self.directions[root1_row][root1_col] |= self.directions[root2_row][root2_col]
+        elif self.rank[root1_row][root1_col] < self.rank[root2_row][root2_col]:
+            self.parent[root1_row][root1_col] = root2
+            self.directions[root2_row][root2_col] |= self.directions[root1_row][root1_col]
+        else:
+            self.parent[root2_row][root2_col] = root1
+            self.rank[root1_row][root1_col] += 1
+            self.directions[root1_row][root1_col] |= self.directions[root2_row][root2_col]
+
+    def merge_neighbors(
+        self, board: List[List[int]], row: int, col: int
+    ) -> None:
+        """Une la casilla colocada con sus vecinas del mismo jugador."""
+        player_id = board[row][col]
+        for delta_row, delta_col in self.ADJACENTS:
+            neighbor_row = row + delta_row
+            neighbor_col = col + delta_col
+            if (
+                0 <= neighbor_row < self.size
+                and 0 <= neighbor_col < self.size
+                and board[neighbor_row][neighbor_col] == player_id
+            ):
+                self.union(row, col, neighbor_row, neighbor_col)
+
+    def has_connection(self, row: int, col: int, player_id: int) -> bool:
+        root_row, root_col = self._coords(self.find(row, col))
+        directions = self.directions[root_row][root_col]
+        if player_id == 1:
+            return "left" in directions and "right" in directions
+        return "up" in directions and "down" in directions
+
 
 class HexBoard:
     def __init__(self, board: List[List[int]]):
@@ -10,10 +97,7 @@ class HexBoard:
 
     def clone(self) -> 'HexBoard':
         """Devuelve una copia del tablero."""
-        new_board = HexBoard(self.size)
-        new_board.board = [row[:] for row in self.board]
-
-        return new_board
+        return HexBoard([row[:] for row in self.board])
 
     def place_piece(self, row: int, col: int, player_id: int) -> bool:
         if self.board[row][col] == 0:
@@ -58,6 +142,8 @@ class HexBoard:
                     self.bfs_same_player((0, i), player_id, on_visit)
                     if up and down:
                         return True
+
+        return False
 
 
     def is_valid(self, pos: (int, int)) -> bool:
