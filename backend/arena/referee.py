@@ -9,7 +9,7 @@ import time
 from dataclasses import dataclass
 from typing import Any, Callable
 
-from play.types.HexBoard import HexBoard
+from play.types.HexBoard import DisjointSet, HexBoard
 
 from .bot_worker import bot_process_main
 from .config import settings
@@ -234,6 +234,7 @@ def play_game(
         raise ValueError(f"El tablero mínimo es {settings.min_board_size}x{settings.min_board_size}")
 
     board = HexBoard([[0 for _ in range(board_size)] for _ in range(board_size)])
+    connections = DisjointSet(board_size)
     moves: list[MoveRecord] = []
     processes: dict[int, BotProcess] = {}
     startup_errors: dict[int, str] = {}
@@ -326,6 +327,7 @@ def play_game(
 
             row, col = move
             board.place_piece(row, col, current)
+            connections.merge_neighbors(board.board, row, col)
             record = MoveRecord(
                 number=number,
                 player=current,
@@ -337,7 +339,7 @@ def play_game(
             if on_move is not None:
                 on_move(record)
 
-            if board.check_connection(current):
+            if connections.has_connection(row, col, current):
                 return GameResult(
                     current,
                     PLAYER_TWO if current == PLAYER_ONE else PLAYER_ONE,
